@@ -1,0 +1,45 @@
+# Weather Notification Agent
+
+This project returns a 16-day Open-Meteo forecast classified for drying
+conditions during the hours that matter to the app.
+
+## Working hours and classification
+
+All hours use the `Europe/Lisbon` timezone. The end of each work window is
+exclusive:
+
+- November through April: 09:00-17:00
+- May through October: 09:00-20:00
+
+For each day, the classifier averages relative humidity only over hourly
+readings in that window. Sunshine duration is estimated within the same window
+from hourly direct normal irradiance readings at or above 120 W/m², clipped to
+the hours between local sunrise and sunset. Sunshine percentage is the estimated
+sunshine duration divided by the daylight available during that work window.
+
+A day is classified as `Good` when the work-window average humidity is at most
+65% and sunshine covers at least 60% of the available daylight in the window.
+Otherwise, it is classified as `Poor`.
+
+## API
+
+The Vercel function in `api/notify.ts` returns a JSON array with one record per
+forecast date. Each record includes `date`, `classification`, `humidityPercent`,
+`sunshineDurationHours`, and `sunshinePercentOfDaylight`.
+
+Configure `OPEN_METEO_LATITUDE` and `OPEN_METEO_LONGITUDE` in the environment.
+For local development, `scripts/fetch_data.sh` reads these values from
+`.env.local`.
+
+## Local commands
+
+```sh
+npm run dev
+bash scripts/fetch_data.sh > output.json
+npm run classify [path-to-weather-json]
+npm test
+```
+
+`npm run classify` reads `output.json` by default. The input must include the
+hourly relative humidity and direct normal irradiance, plus daily sunrise and
+sunset data requested by `scripts/fetch_data.sh`.
