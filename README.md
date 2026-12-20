@@ -18,7 +18,7 @@ the hours between local sunrise and sunset. Sunshine percentage is the estimated
 sunshine duration divided by the daylight available during that work window.
 
 A day is classified as `Good` when the work-window average humidity is at most
-65% and sunshine covers at least 60% of the available daylight in the window.
+70% and sunshine covers at least 60% of the available daylight in the window.
 If any hourly precipitation probability during the work window is at least 80%,
 the day is automatically classified as `Poor`. Otherwise, a day is classified
 as `Poor` when it does not meet the humidity and sunshine criteria.

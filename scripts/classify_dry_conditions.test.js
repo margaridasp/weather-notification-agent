@@ -39,17 +39,17 @@ test("uses 09:00-17:00 in winter and ignores weather outside that window", () =>
   assert.equal(day.sunshinePercentOfDaylight, 75);
 });
 
-test("uses 09:00-20:00 from May through October and allows 60% humidity", () => {
-  const [day] = classify(forecastFor("2026-05-15", 20, 65, 7));
+test("uses 09:00-20:00 from May through October and allows 70% humidity", () => {
+  const [day] = classify(forecastFor("2026-05-15", 20, 70, 7));
 
   assert.equal(day.classification, "Good");
-  assert.equal(day.humidityPercent, 65);
+  assert.equal(day.humidityPercent, 70);
   assert.equal(day.sunshineDurationHours, 7);
   assert.equal(day.sunshinePercentOfDaylight, 63.6);
 });
 
-test("classifies humidity above 65% as Poor", () => {
-  const [day] = classify(forecastFor("2026-06-15", 20, 65.1, 7));
+test("classifies humidity above 70% as Poor", () => {
+  const [day] = classify(forecastFor("2026-06-15", 20, 70.1, 7));
 
   assert.equal(day.classification, "Poor");
 });

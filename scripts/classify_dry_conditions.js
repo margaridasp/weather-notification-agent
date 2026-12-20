@@ -4,7 +4,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-const HUMIDITY_LIMIT = 65;
+const HUMIDITY_LIMIT = 70;
 const SUNSHINE_LIMIT_PERCENT = 60;
 const RAIN_PROBABILITY_LIMIT = 80;
 
