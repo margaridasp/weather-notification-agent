@@ -1,0 +1,16 @@
+{
+  "name": "weather-notification-agent",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.7.0"
+  },
+  "devDependencies": {
+    "@vercel/node": "^42.0.1",
+    "typescript": "^5.0.0",
+    "vercel": "^69.6.0"
+  }
+}
