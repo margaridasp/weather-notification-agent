@@ -37,6 +37,27 @@ Configure `OPEN_METEO_LATITUDE` and `OPEN_METEO_LONGITUDE` in the environment.
 For local development, `scripts/fetch_data.sh` reads these values from
 `.env.local`.
 
+## Scheduled Android notifications
+
+Vercel runs `/api/cron-weather` every Sunday and Wednesday at 09:00 UTC on the
+production deployment. The endpoint checks the 16-day forecast and sends one
+Firebase Cloud Messaging notification to the configured topic when one or more
+days are classified as `Poor`; the notification lists those dates. Vercel Cron
+schedules use UTC, so 09:00 UTC is 09:00 or 10:00 in Lisbon depending on
+daylight saving time.
+
+Configure these Vercel environment variables for the production deployment:
+
+- `CRON_SECRET`: a random secret used by Vercel Cron to authorize the endpoint
+- `FIREBASE_SERVICE_ACCOUNT_JSON`: the Firebase service-account JSON contents
+- `FCM_TOPIC`: the FCM topic the Android app subscribes to
+- `OPEN_METEO_LATITUDE` and `OPEN_METEO_LONGITUDE`: forecast coordinates
+
+The Android app must subscribe to the same topic specified by `FCM_TOPIC`. Keep
+the service-account credentials and cron secret private; do not include them in
+the Android app or source control. Configure the `CRON_SECRET` in Vercel so its
+Cron requests include the matching `Authorization: Bearer <CRON_SECRET>` header.
+
 ## Local commands
 
 ```sh
