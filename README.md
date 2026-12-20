@@ -43,3 +43,14 @@ npm test
 `npm run classify` reads `output.json` by default. The input must include the
 hourly relative humidity and direct normal irradiance, plus daily sunrise and
 sunset data requested by `scripts/fetch_data.sh`.
+
+## GitHub Actions deployment
+
+Pushing to `master` runs `npm test`, deploys a Vercel Preview, and then deploys
+to production only if the preview deployment succeeds.
+Add these repository secrets in GitHub under **Settings > Secrets and variables
+> Actions**:
+
+- `VERCEL_TOKEN`: a Vercel access token
+- `VERCEL_ORG_ID`: the Vercel team or account ID
+- `VERCEL_PROJECT_ID`: the Vercel project ID
