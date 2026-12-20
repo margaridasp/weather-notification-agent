@@ -20,6 +20,7 @@ function forecastFor(date, endHour, workingHumidity, workingSunnyHours) {
           ? 150
           : 0;
       }),
+      precipitation_probability: times.map(() => 0),
     },
     daily: {
       time: [date],
@@ -51,6 +52,25 @@ test("classifies humidity above 65% as Poor", () => {
   const [day] = classify(forecastFor("2026-06-15", 20, 65.1, 7));
 
   assert.equal(day.classification, "Poor");
+});
+
+test("classifies a day as Poor when rain probability reaches 80% during work hours", () => {
+  const forecast = forecastFor("2026-06-15", 20, 35, 7);
+  forecast.hourly.precipitation_probability[14] = 80;
+
+  const [day] = classify(forecast);
+
+  assert.equal(day.classification, "Poor");
+});
+
+test("ignores high rain probability outside work hours and below the threshold", () => {
+  const forecast = forecastFor("2026-06-15", 20, 35, 7);
+  forecast.hourly.precipitation_probability[8] = 100;
+  forecast.hourly.precipitation_probability[14] = 79;
+
+  const [day] = classify(forecast);
+
+  assert.equal(day.classification, "Good");
 });
 
 test("uses the seasonal schedule through the April and October boundaries", () => {

@@ -19,7 +19,7 @@ set +a
 curl --fail --silent --show-error -G "https://api.open-meteo.com/v1/forecast" \
   --data-urlencode "latitude=$OPEN_METEO_LATITUDE" \
   --data-urlencode "longitude=$OPEN_METEO_LONGITUDE" \
-  --data-urlencode "hourly=relative_humidity_2m,direct_normal_irradiance" \
+  --data-urlencode "hourly=relative_humidity_2m,direct_normal_irradiance,precipitation_probability" \
   --data-urlencode "daily=sunrise,sunset" \
   --data-urlencode "forecast_days=16" \
   --data-urlencode "timezone=Europe/Lisbon"

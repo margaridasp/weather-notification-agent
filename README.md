@@ -19,7 +19,9 @@ sunshine duration divided by the daylight available during that work window.
 
 A day is classified as `Good` when the work-window average humidity is at most
 65% and sunshine covers at least 60% of the available daylight in the window.
-Otherwise, it is classified as `Poor`.
+If any hourly precipitation probability during the work window is at least 80%,
+the day is automatically classified as `Poor`. Otherwise, a day is classified
+as `Poor` when it does not meet the humidity and sunshine criteria.
 
 ## API
 
@@ -41,8 +43,9 @@ npm test
 ```
 
 `npm run classify` reads `output.json` by default. The input must include the
-hourly relative humidity and direct normal irradiance, plus daily sunrise and
-sunset data requested by `scripts/fetch_data.sh`.
+hourly relative humidity, direct normal irradiance, and precipitation
+probability, plus daily sunrise and sunset data requested by
+`scripts/fetch_data.sh`.
 
 ## GitHub Actions deployment
 

@@ -5,6 +5,7 @@ interface OpenMeteoResponse {
     time: string[];
     relative_humidity_2m: number[];
     direct_normal_irradiance: number[];
+    precipitation_probability: number[];
   };
   daily: {
     time: string[];
@@ -42,7 +43,7 @@ export default async function handler(
   url.search = new URLSearchParams({
     latitude,
     longitude,
-    hourly: "relative_humidity_2m,direct_normal_irradiance",
+    hourly: "relative_humidity_2m,direct_normal_irradiance,precipitation_probability",
     daily: "sunrise,sunset",
     forecast_days: "16",
     timezone: "Europe/Lisbon"

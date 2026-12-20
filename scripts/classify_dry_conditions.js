@@ -6,6 +6,7 @@ const path = require("node:path");
 
 const HUMIDITY_LIMIT = 65;
 const SUNSHINE_LIMIT_PERCENT = 60;
+const RAIN_PROBABILITY_LIMIT = 80;
 
 function workingHoursForDate(date) {
   const month = Number(date.slice(5, 7));
@@ -31,6 +32,7 @@ function classify(data) {
   const humidityTimes = data?.hourly?.time;
   const humidityValues = data?.hourly?.relative_humidity_2m;
   const directNormalIrradiance = data?.hourly?.direct_normal_irradiance;
+  const precipitationProbability = data?.hourly?.precipitation_probability;
 
   if (
     !Array.isArray(dates) ||
@@ -41,8 +43,10 @@ function classify(data) {
     !Array.isArray(humidityTimes) ||
     !Array.isArray(humidityValues) ||
     !Array.isArray(directNormalIrradiance) ||
+    !Array.isArray(precipitationProbability) ||
     humidityTimes.length !== humidityValues.length ||
-    humidityTimes.length !== directNormalIrradiance.length
+    humidityTimes.length !== directNormalIrradiance.length ||
+    humidityTimes.length !== precipitationProbability.length
   ) {
     throw new Error("Input JSON is missing aligned daily or hourly weather data.");
   }
@@ -53,6 +57,7 @@ function classify(data) {
     const workEndMinutes = endHour * 60;
     const sunriseMinutes = minutesSinceMidnight(sunrises[index]);
     const sunsetMinutes = minutesSinceMidnight(sunsets[index]);
+    let likelyRainDuringWorkHours = false;
     if (!Number.isFinite(sunriseMinutes) || !Number.isFinite(sunsetMinutes)) {
       throw new Error(`Missing valid sunrise or sunset for ${date}.`);
     }
@@ -75,6 +80,13 @@ function classify(data) {
       }
 
       hourlyReadings.push(humidityValues[hourIndex]);
+      if (!Number.isFinite(precipitationProbability[hourIndex])) {
+        throw new Error(`Missing valid rain probability for ${date}.`);
+      }
+      if (precipitationProbability[hourIndex] >= RAIN_PROBABILITY_LIMIT) {
+        likelyRainDuringWorkHours = true;
+      }
+
       if (!Number.isFinite(directNormalIrradiance[hourIndex])) {
         throw new Error(`Missing valid solar irradiance for ${date}.`);
       }
@@ -118,6 +130,7 @@ function classify(data) {
     return {
       date,
       classification:
+        likelyRainDuringWorkHours ||
         humidityPercent > HUMIDITY_LIMIT ||
         sunshinePercent < SUNSHINE_LIMIT_PERCENT
           ? "Poor"
