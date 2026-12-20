@@ -20,6 +20,7 @@ interface ClassifiedDay {
   humidityPercent: number;
   sunshineDurationHours: number;
   sunshinePercentOfDaylight: number;
+  maxPrecipitationProbabilityPercent: number;
 }
 
 const { classify } = require("../scripts/classify_dry_conditions.js") as {
@@ -30,6 +31,11 @@ export default async function handler(
   request: VercelRequest,
   response: VercelResponse
 ) {
+  if (request.method !== "GET") {
+    response.setHeader("Allow", "GET");
+    return response.status(405).json({ error: "Method not allowed." });
+  }
+
   const latitude = process.env.OPEN_METEO_LATITUDE;
   const longitude = process.env.OPEN_METEO_LONGITUDE;
 

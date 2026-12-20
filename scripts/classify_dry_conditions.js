@@ -58,6 +58,7 @@ function classify(data) {
     const sunriseMinutes = minutesSinceMidnight(sunrises[index]);
     const sunsetMinutes = minutesSinceMidnight(sunsets[index]);
     let likelyRainDuringWorkHours = false;
+    let maxPrecipitationProbabilityPercent = 0;
     if (!Number.isFinite(sunriseMinutes) || !Number.isFinite(sunsetMinutes)) {
       throw new Error(`Missing valid sunrise or sunset for ${date}.`);
     }
@@ -83,6 +84,10 @@ function classify(data) {
       if (!Number.isFinite(precipitationProbability[hourIndex])) {
         throw new Error(`Missing valid rain probability for ${date}.`);
       }
+      maxPrecipitationProbabilityPercent = Math.max(
+        maxPrecipitationProbabilityPercent,
+        precipitationProbability[hourIndex]
+      );
       if (precipitationProbability[hourIndex] >= RAIN_PROBABILITY_LIMIT) {
         likelyRainDuringWorkHours = true;
       }
@@ -138,6 +143,7 @@ function classify(data) {
       humidityPercent: Number(humidityPercent.toFixed(1)),
       sunshineDurationHours: Number((sunshineDurationMinutes / 60).toFixed(2)),
       sunshinePercentOfDaylight: Number(sunshinePercent.toFixed(1)),
+      maxPrecipitationProbabilityPercent,
     };
   });
 }

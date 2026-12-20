@@ -25,9 +25,13 @@ as `Poor` when it does not meet the humidity and sunshine criteria.
 
 ## API
 
-The Vercel function in `api/notify.ts` returns a JSON array with one record per
-forecast date. Each record includes `date`, `classification`, `humidityPercent`,
-`sunshineDurationHours`, and `sunshinePercentOfDaylight`.
+The Vercel `GET /api/notify` endpoint returns a JSON array with one record per
+forecast date (16 days). Each record includes `date`, `classification`,
+`humidityPercent`, `sunshineDurationHours`, `sunshinePercentOfDaylight`, and
+`maxPrecipitationProbabilityPercent`. The precipitation value is the maximum
+hourly probability during working hours, which is the value used for the
+80%-or-higher `Poor` classification override. Other HTTP methods return
+`405 Method Not Allowed`.
 
 Configure `OPEN_METEO_LATITUDE` and `OPEN_METEO_LONGITUDE` in the environment.
 For local development, `scripts/fetch_data.sh` reads these values from

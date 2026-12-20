@@ -61,6 +61,7 @@ test("classifies a day as Poor when rain probability reaches 80% during work hou
   const [day] = classify(forecast);
 
   assert.equal(day.classification, "Poor");
+  assert.equal(day.maxPrecipitationProbabilityPercent, 80);
 });
 
 test("ignores high rain probability outside work hours and below the threshold", () => {
@@ -71,6 +72,7 @@ test("ignores high rain probability outside work hours and below the threshold",
   const [day] = classify(forecast);
 
   assert.equal(day.classification, "Good");
+  assert.equal(day.maxPrecipitationProbabilityPercent, 79);
 });
 
 test("uses the seasonal schedule through the April and October boundaries", () => {
